@@ -11,4 +11,3 @@ Disallow: /_/
 Disallow: /api/
 
 Sitemap: https://delcarpio.stuko.dev/sitemap.xml
-Sitemap: https://delcarpio.stuko.dev/sitemap-index.xml
