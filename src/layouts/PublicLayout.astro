@@ -2,17 +2,43 @@
 import '../styles/global.css'
 import Navbar from '../components/layout/Navbar.astro'
 import Footer from '../components/layout/Footer.astro'
----
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+}
+
+const { title = 'Del Carpio', description = 'Miel de abeja pura y productos naturales del productor a tu mesa. Del Carpio.', image = '/favicon.svg' } = Astro.props
+const fullTitle = title === 'Del Carpio' ? 'Del Carpio — Miel y Productos Naturales' : `${title} — Del Carpio`
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://delcarpio.stuko.dev')
+const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site ?? 'https://delcarpio.stuko.dev').toString()
+
+import Analytics from "../components/Analytics.astro";---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>Del Carpio</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Del Carpio" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#663300" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <Analytics />
   </head>
   <body class="bg-cream font-sans text-body flex flex-col min-h-screen">
     <Navbar />
@@ -81,7 +107,7 @@ import Footer from '../components/layout/Footer.astro'
       // Fallback without dynamic import — use localStorage directly
       const stored = localStorage.getItem('delcarpio_cart')
       const cart = stored ? JSON.parse(stored) : []
-      const existing = cart.find((i: any) => i.id === id)
+      const existing = cart.find((i) => i.id === id)
       if (existing) { existing.quantity += 1 }
       else { cart.push({ id, name, price, image, quantity: 1 }) }
       localStorage.setItem('delcarpio_cart', JSON.stringify(cart))
@@ -99,10 +125,10 @@ import Footer from '../components/layout/Footer.astro'
 
     const stored = localStorage.getItem('delcarpio_wishlist')
     let wishlist = stored ? JSON.parse(stored) : []
-    const exists = wishlist.find((i: any) => i.id === id)
+    const exists = wishlist.find((i) => i.id === id)
 
     if (exists) {
-      wishlist = wishlist.filter((i: any) => i.id !== id)
+      wishlist = wishlist.filter((i) => i.id !== id)
       el.classList.remove('!bg-red-100')
       el.querySelector('svg')?.setAttribute('fill', 'none')
     } else {
